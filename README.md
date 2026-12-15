@@ -6,10 +6,6 @@ meme is a lightweight local search engine for AI agents, written in Rust.
 
 User documentation lives in [docs/](docs/); changes are tracked in [CHANGELOG.md](CHANGELOG.md); contributor rules live in [AGENTS.md](AGENTS.md).
 
-## Acknowledgements
-
-This project is a Rust port of [tobi/qmd](https://github.com/tobi/qmd) by Tobi Lutke, used under the MIT License (Copyright (c) 2024-2026 Tobi Lutke). Its license text ships as [LICENSE-UPSTREAM](LICENSE-UPSTREAM) in the repository, every crate and every release archive.
-
 ## License
 
 Licensed under either of:
