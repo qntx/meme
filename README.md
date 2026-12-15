@@ -2,17 +2,13 @@
 
 # meme
 
-Rust port of [tobi/qmd](https://github.com/tobi/qmd) (v2.8.3) — search
-local markdown knowledge bases with BM25, vector similarity and hybrid
-query expansion, from a single binary. Ships on crates.io as
-[`meme`](https://crates.io/crates/meme) /
-[`meme-bin`](https://crates.io/crates/meme-bin) /
-[`meme-mcp`](https://crates.io/crates/meme-mcp) and as prebuilt binaries
-on [GitHub Releases](https://github.com/qntx/meme/releases).
+meme is a lightweight local search engine for AI agents, written in Rust.
 
-User documentation lives in [docs/](docs/); changes are tracked in
-[CHANGELOG.md](CHANGELOG.md); contributor invariants and the local
-gate live in [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+User documentation lives in [docs/](docs/); changes are tracked in [CHANGELOG.md](CHANGELOG.md); contributor rules live in [AGENTS.md](AGENTS.md).
+
+## Acknowledgements
+
+This project is a Rust port of [tobi/qmd](https://github.com/tobi/qmd) by Tobi Lutke, used under the MIT License (Copyright (c) 2024-2026 Tobi Lutke). Its license text ships as [LICENSE-UPSTREAM](LICENSE-UPSTREAM) in the repository, every crate and every release archive.
 
 ## License
 
@@ -24,10 +20,6 @@ Licensed under either of:
 at your option.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this project shall be dual-licensed as above, without any additional terms or conditions.
-
-## Acknowledgements
-
-This project is a Rust port of [tobi/qmd](https://github.com/tobi/qmd) by Tobi Lutke, used under the MIT License (Copyright (c) 2024-2026 Tobi Lutke). Its license text ships as [LICENSE-UPSTREAM](LICENSE-UPSTREAM) in the repository, every crate and every release archive.
 
 ---
 
