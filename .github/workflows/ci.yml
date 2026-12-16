@@ -129,7 +129,7 @@ jobs:
         run: |
           cd "${{ runner.temp }}/dist"
           archive=$(ls meme-*.zip)
-          unzip -o "$archive" -d "${{ runner.temp }}"
+          7z x -y "$archive" -o"D:\a\_temp"
           find "${{ runner.temp }}" -name 'meme*' -type f | head -5
 
       - name: smoke run
