@@ -37,7 +37,7 @@ jobs:
       - run: npx --yes markdownlint-cli2@0.23.3 "*.md" "crates/*/README.md"
 
   ci:
-    uses: qntx/workflows/.github/workflows/ci-rust.yml@v2
+    uses: qntx/workflows/.github/workflows/ci-rust.yml@17df48621f924b8405a6b105e1cbe335563f37b6 # v3.1.0
     permissions:
       contents: read
     with:
@@ -59,7 +59,7 @@ jobs:
   # audit D-4 — the Justfile clippy recipe gates it locally). A separate
   # job because ci-rust takes a single feature set per call.
   ci-minimal:
-    uses: qntx/workflows/.github/workflows/ci-rust.yml@v2
+    uses: qntx/workflows/.github/workflows/ci-rust.yml@17df48621f924b8405a6b105e1cbe335563f37b6 # v3.1.0
     permissions:
       contents: read
     with:
@@ -94,7 +94,7 @@ jobs:
   # manual dispatches only.
   windows-build:
     if: github.event_name != 'pull_request'
-    uses: qntx/workflows/.github/workflows/release-rust.yml@v2
+    uses: qntx/workflows/.github/workflows/release-rust.yml@17df48621f924b8405a6b105e1cbe335563f37b6 # v3.1.0
     permissions:
       contents: write
     with:
