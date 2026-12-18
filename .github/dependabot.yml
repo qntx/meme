@@ -9,6 +9,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      cargo-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     ignore:
       # llama.cpp upgrades must re-run the real-model parity suite
       # (`cargo test --features llama,testing -- --ignored`) before landing.
