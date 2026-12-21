@@ -701,16 +701,6 @@ dependencies = [
 
 [[package]]
 name = "granit-parser"
-version = "2.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9bd04d0d9c7079b416b458d2317aea4aa964c81938cb7c20f559758c4f422dc8"
-dependencies = [
- "arraydeque",
- "smallvec",
-]
-
-[[package]]
-name = "granit-parser"
 version = "3.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bfca8de6ceb4723d6793dd7af8e5afbcff4232e619b4314bb060ed80e36e477c"
@@ -1126,7 +1116,7 @@ version = "1.0.0"
 dependencies = [
  "dunce",
  "globset",
- "granit-parser 2.2.0",
+ "granit-parser",
  "indexmap",
  "llama-cpp-2",
  "regex",
@@ -1696,7 +1686,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c13c4d01d9dbfac2bedfe2feaa1b423593b75b012b5b6c926d3cbcfbc381657"
 dependencies = [
  "base64",
- "granit-parser 3.1.0",
+ "granit-parser",
  "indexmap",
  "itoa",
  "libyaml-rs",
