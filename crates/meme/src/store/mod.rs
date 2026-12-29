@@ -167,13 +167,12 @@ pub(crate) fn open(env: &Environment, path: &Path) -> Result<Connection> {
 }
 
 fn is_busy(err: &rusqlite::Error) -> bool {
-    // `extended_code & 0xFF` strips extended bits so SQLITE_BUSY_SNAPSHOT
-    // and friends also match the primary code.
+    // rusqlite's primary `code` already strips the extended bits, so
+    // SQLITE_BUSY_SNAPSHOT and friends also match DatabaseBusy.
     matches!(
         err,
         rusqlite::Error::SqliteFailure(e, _)
             if e.code == rusqlite::ffi::ErrorCode::DatabaseBusy
-                || e.extended_code & 0xFF == rusqlite::ffi::SQLITE_BUSY
     )
 }
 
