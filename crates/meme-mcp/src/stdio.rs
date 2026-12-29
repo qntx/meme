@@ -68,10 +68,10 @@ where
         Err(ServerInitializeError::ConnectionClosed(_)) => return Ok(()),
         Err(e) => return Err(Error::Serve(e.to_string())),
     };
-    // `Box::pin` keeps ownership so dropping it (drain-timeout path)
-    // drops the future — and the `RunningService` inside — letting
-    // its DropGuard cancel rmcp's task instead of draining for 5 s.
-    let mut waiter = Box::pin(running.waiting());
+    // `async move` keeps `RunningService` owned by the pinned future, so
+    // dropping it (drain-timeout path) drops the service too and lets its
+    // DropGuard cancel rmcp's task instead of draining for 5 s.
+    let mut waiter = Box::pin(async move { running.waiting().await });
 
     tokio::select! {
         () = eof.notified() => {
