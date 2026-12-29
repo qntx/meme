@@ -254,38 +254,51 @@ fn compose(yaml_source: &str) -> Result<NodeTree, String> {
     for event in Parser::new_from_str(yaml_source) {
         let (event, _span) = event.map_err(|e| e.info())?;
         match event {
-            Event::DocumentStart(..) => {
+            Event::DocumentStart { .. } => {
                 if seen_document {
                     return Err(MULTI_DOC_ERROR.to_owned());
                 }
                 seen_document = true;
             }
-            Event::Scalar(src, style, anchor, tag) => {
+            Event::Scalar {
+                value: src,
+                style,
+                anchor_id: anchor,
+                tag,
+                ..
+            } => {
                 arena.push(Node::Scalar {
                     src: src.into_owned(),
                     style,
                     anchor,
                     tag: tag.map_or(YamlTag::None, |t| classify(&t)),
                 });
-                tail = if matches!(style, ScalarStyle::Plain) {
+                tail = if matches!(style, ScalarStyle::Plain { .. }) {
                     Tail::PlainScalar(arena.len() - 1)
                 } else {
                     Tail::Other
                 };
                 attach(&mut stack, &mut root, arena.len() - 1)?;
             }
-            Event::Alias(anchor) => {
+            Event::Alias {
+                anchor_id: anchor, ..
+            } => {
                 arena.push(Node::Alias(anchor));
                 tail = Tail::Other;
                 attach(&mut stack, &mut root, arena.len() - 1)?;
             }
-            Event::SequenceStart(style, anchor, tag) => stack.push(Open::Seq {
+            Event::SequenceStart {
+                style,
+                anchor_id: anchor,
+                tag,
+                ..
+            } => stack.push(Open::Seq {
                 items: Vec::new(),
                 anchor,
                 tag: tag.map_or(YamlTag::None, |t| classify(&t)),
                 flow: matches!(style, granit_parser::StructureStyle::Flow),
             }),
-            Event::SequenceEnd => {
+            Event::SequenceEnd { .. } => {
                 let Some(Open::Seq {
                     items,
                     anchor,
@@ -301,14 +314,19 @@ fn compose(yaml_source: &str) -> Result<NodeTree, String> {
                 }
                 attach(&mut stack, &mut root, arena.len() - 1)?;
             }
-            Event::MappingStart(style, anchor, tag) => stack.push(Open::Map {
+            Event::MappingStart {
+                style,
+                anchor_id: anchor,
+                tag,
+                ..
+            } => stack.push(Open::Map {
                 pairs: Vec::new(),
                 pending_key: None,
                 anchor,
                 tag: tag.map_or(YamlTag::None, |t| classify(&t)),
                 flow: matches!(style, granit_parser::StructureStyle::Flow),
             }),
-            Event::MappingEnd => {
+            Event::MappingEnd { .. } => {
                 let Some(Open::Map {
                     mut pairs,
                     pending_key,
@@ -323,7 +341,7 @@ fn compose(yaml_source: &str) -> Result<NodeTree, String> {
                     // npm yaml pairs a trailing key with an empty value.
                     arena.push(Node::Scalar {
                         src: String::new(),
-                        style: ScalarStyle::Plain,
+                        style: ScalarStyle::implicit_plain(),
                         anchor: 0,
                         tag: YamlTag::None,
                     });
@@ -702,7 +720,7 @@ static TIMESTAMP_RE: LazyLock<Regex> = LazyLock::new(|| {
 fn resolve_scalar(src: &str, style: ScalarStyle, tag: YamlTag) -> Result<Js, String> {
     match tag {
         YamlTag::None => {
-            if matches!(style, ScalarStyle::Plain) {
+            if matches!(style, ScalarStyle::Plain { .. }) {
                 Ok(resolve_plain(src))
             } else {
                 Ok(Js::Str(src.to_owned()))
@@ -818,8 +836,8 @@ fn flow_scalar(src: &str, style: ScalarStyle, tag: YamlTag) -> Result<String, St
         Js::Seq(_) | Js::Map(_) | Js::Unsupported => return Err("bad key".to_owned()),
     };
     Ok(match style {
-        ScalarStyle::Plain => display,
-        ScalarStyle::SingleQuoted => format!("'{}'", display.replace('\'', "''")),
+        ScalarStyle::Plain { .. } => display,
+        ScalarStyle::SingleQuoted { .. } => format!("'{}'", display.replace('\'', "''")),
         _ => crate::metadata::json_string(&display),
     })
 }
